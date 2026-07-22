@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+    <title>Supplier Management</title>
+
+    <style>
+
+        body{
+            font-family:Arial;
+            background:#f2f2f2;
+        }
+
+        .container{
+            width:80%;
+            margin:auto;
+            background:white;
+            padding:20px;
+            margin-top:30px;
+            border-radius:10px;
+        }
+
+        input{
+            padding:10px;
+            margin:8px;
+            width:220px;
+        }
+
+        button{
+            padding:10px 20px;
+            background:green;
+            color:white;
+            border:none;
+            cursor:pointer;
+        }
+
+        table{
+            width:100%;
+            margin-top:20px;
+            border-collapse:collapse;
+        }
+
+        table,th,td{
+            border:1px solid gray;
+        }
+
+        th{
+            background:#2196F3;
+            color:white;
+        }
+
+        th,td{
+            padding:10px;
+            text-align:center;
+        }
+
+        .edit{
+            background:orange;
+        }
+
+        .delete{
+            background:red;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Supplier Management</h2>
+
+    <form th:action="@{/suppliers/save}" th:object="${supplier}" method="post">
+
+        <input type="hidden" th:field="*{id}">
+
+        <input type="text"
+               th:field="*{supplierName}"
+               placeholder="Supplier Name"
+               required>
+
+        <input type="email"
+               th:field="*{email}"
+               placeholder="Email"
+               required>
+
+        <input type="text"
+               th:field="*{phone}"
+               placeholder="Phone"
+               required>
+
+        <button type="submit">Save</button>
+
+    </form>
+
+    <table>
+
+        <tr>
+
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Action</th>
+
+        </tr>
+
+        <tr th:each="s : ${suppliers}">
+
+            <td th:text="${s.id}"></td>
+            <td th:text="${s.supplierName}"></td>
+            <td th:text="${s.email}"></td>
+            <td th:text="${s.phone}"></td>
+
+            <td>
+
+                <a th:href="@{/suppliers/edit/{id}(id=${s.id})}">
+                    <button type="button" class="edit">Edit</button>
+                </a>
+
+                <a th:href="@{/suppliers/delete/{id}(id=${s.id})}">
+                    <button type="button" class="delete">Delete</button>
+                </a>
+
+            </td>
+
+        </tr>
+
+    </table>
+
+</div>
+
+</body>
+
+</html>

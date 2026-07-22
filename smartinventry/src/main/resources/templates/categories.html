@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Category Management</title>
+
+    <style>
+
+        body{
+            font-family: Arial, sans-serif;
+            background:#f2f2f2;
+            margin:0;
+            padding:0;
+        }
+
+        .container{
+            width:80%;
+            margin:30px auto;
+            background:white;
+            padding:20px;
+            border-radius:10px;
+            box-shadow:0 0 10px gray;
+        }
+
+        h2{
+            text-align:center;
+            color:#333;
+        }
+
+        input{
+            width:250px;
+            padding:10px;
+            margin:10px;
+        }
+
+        button{
+            padding:10px 20px;
+            background:green;
+            color:white;
+            border:none;
+            cursor:pointer;
+        }
+
+        button:hover{
+            background:darkgreen;
+        }
+
+        table{
+            width:100%;
+            margin-top:20px;
+            border-collapse:collapse;
+        }
+
+        table,th,td{
+            border:1px solid #ddd;
+        }
+
+        th{
+            background:#007bff;
+            color:white;
+        }
+
+        th,td{
+            padding:10px;
+            text-align:center;
+        }
+
+        .edit{
+            background:orange;
+        }
+
+        .delete{
+            background:red;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Category Management</h2>
+
+    <form th:action="@{/categories/save}" th:object="${category}" method="post">
+
+        <input type="hidden" th:field="*{id}"/>
+
+        <input
+                type="text"
+                th:field="*{categoryName}"
+                placeholder="Enter Category Name"
+                required/>
+
+        <button type="submit">Save</button>
+
+    </form>
+
+    <table>
+
+        <tr>
+            <th>ID</th>
+            <th>Category Name</th>
+            <th>Action</th>
+        </tr>
+
+        <tr th:each="c : ${categories}">
+
+            <td th:text="${c.id}"></td>
+
+            <td th:text="${c.categoryName}"></td>
+
+            <td>
+
+                <a th:href="@{/categories/edit/{id}(id=${c.id})}">
+                    <button type="button" class="edit">Edit</button>
+                </a>
+
+                <a th:href="@{/categories/delete/{id}(id=${c.id})}">
+                    <button type="button" class="delete">Delete</button>
+                </a>
+
+            </td>
+
+        </tr>
+
+    </table>
+
+</div>
+
+</body>
+</html>
